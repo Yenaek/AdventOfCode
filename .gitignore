@@ -1,6 +1,7 @@
 # the input files
 *.input
 *.test
+**/target/*
 
 # Prerequisites
 *.d
