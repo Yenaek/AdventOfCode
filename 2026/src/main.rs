@@ -1,9 +1,20 @@
 mod day01;
+mod day02;
 use std::fs::File;
 
 use day01::day01;
+use day02::day02;
+
 fn main() {
-    let input01 = File::open("01.input").unwrap();
-    let result01 = day01(&input01);
-    println!("{result01:?}");
+    let solvers: Vec<(u32, fn(&File) -> (i64, i64))> = vec![
+        (1, day01),
+        (2, day02),
+    ];
+
+    for (day, solver) in solvers {
+        let path = format!("{:02}.input", day);
+        let input = File::open(&path).unwrap();
+        let result = solver(&input);
+        println!("day {day}: {result:?}");
+    }
 }
